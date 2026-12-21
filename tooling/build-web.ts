@@ -39,7 +39,9 @@ if (!result.success) {
   process.exit(1);
 }
 
-type OutputKind = "entry-point" | "chunk" | "asset" | "sourcemap" | "bytecode";
+// Derived from Bun's own types so new artifact kinds (e.g. declaration,
+// aot-source) never break the build script.
+type OutputKind = (typeof result.outputs)[number]["kind"];
 
 interface PendingFile {
   kind: OutputKind;
